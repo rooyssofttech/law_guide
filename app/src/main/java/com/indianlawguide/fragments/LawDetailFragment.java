@@ -32,8 +32,8 @@ public class LawDetailFragment extends Fragment implements TtsHelper.TtsStateLis
     private LawEntity currentLaw;
     private long lawId = -1;
     private float currentTextScale = 1.0f;
+    private boolean isTranslated = false;
 
-    @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         binding = FragmentLawDetailBinding.inflate(inflater, container, false);
@@ -136,6 +136,24 @@ public class LawDetailFragment extends Fragment implements TtsHelper.TtsStateLis
 
         // Add Note Dialog
         binding.btnDetailAddNote.setOnClickListener(v -> showAddNoteDialog(law));
+
+        // Translation Toggle (Hindi <-> English)
+        binding.btnTranslateLaw.setOnClickListener(v -> {
+            isTranslated = !isTranslated;
+            if (isTranslated) {
+                binding.btnTranslateLaw.setText("Original");
+                binding.tvDetailTitle.setText(com.indianlawguide.utils.LegalTranslatorHelper.translate(law.getTitle()).translated);
+                binding.tvDetailSummary.setText(com.indianlawguide.utils.LegalTranslatorHelper.translate(law.getSummary()).translated);
+                binding.tvDetailDescription.setText(com.indianlawguide.utils.LegalTranslatorHelper.translate(law.getDescription()).translated);
+                binding.tvDetailRights.setText(formatBulletPoints(com.indianlawguide.utils.LegalTranslatorHelper.translate(law.getRights()).translated));
+                binding.tvDetailDos.setText(formatBulletPoints(com.indianlawguide.utils.LegalTranslatorHelper.translate(law.getDos()).translated));
+                binding.tvDetailDonts.setText(formatBulletPoints(com.indianlawguide.utils.LegalTranslatorHelper.translate(law.getDonts()).translated));
+                Toast.makeText(requireContext(), "Translated legal terms to Hindi / Bilingual", Toast.LENGTH_SHORT).show();
+            } else {
+                binding.btnTranslateLaw.setText("Translate");
+                bindLawData(law);
+            }
+        });
 
         // Font Zoom Controls
         binding.btnZoomIn.setOnClickListener(v -> {

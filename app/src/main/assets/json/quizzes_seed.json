@@ -98,5 +98,155 @@
     "option4": "181",
     "answer": 2,
     "category": "Child Rights"
+  },
+  {
+    "id": 11,
+    "question": "Under Section 24 of the Advocates Act 1961, what is the minimum age requirement for enrollment as an advocate?",
+    "option1": "18 years",
+    "option2": "21 years",
+    "option3": "25 years",
+    "option4": "No age limit",
+    "answer": 2,
+    "category": "Bar Council & AIBE"
+  },
+  {
+    "id": 12,
+    "question": "Which body is empowered under Section 35 of the Advocates Act 1961 to initiate disciplinary proceedings against an advocate for professional misconduct?",
+    "option1": "High Court Chief Justice",
+    "option2": "State Bar Council Disciplinary Committee",
+    "option3": "Police Commissioner",
+    "option4": "Ministry of Law and Justice",
+    "answer": 2,
+    "category": "Bar Council & AIBE"
+  },
+  {
+    "id": 13,
+    "question": "According to the Bar Council of India (BCI) Rules, an advocate is prohibited from charging fees based on:",
+    "option1": "Hourly billing",
+    "option2": "A percentage of the claim/verdict amount (Contingency fee)",
+    "option3": "Fixed professional retainer",
+    "option4": "Consultation fees",
+    "answer": 2,
+    "category": "Bar Council & AIBE"
+  },
+  {
+    "id": 14,
+    "question": "Which doctrine under Section 11 of the Code of Civil Procedure (CPC) prevents re-litigation between the same parties on the same cause of action?",
+    "option1": "Res Sub-Judice",
+    "option2": "Res Judicata",
+    "option3": "Estoppel in pais",
+    "option4": "Caveat Emptor",
+    "answer": 2,
+    "category": "CPC (Civil Procedure)"
+  },
+  {
+    "id": 15,
+    "question": "Under which Order and Rules of the CPC can a civil court grant temporary injunctions to protect property from destruction?",
+    "option1": "Order 21 Rules 1 & 2",
+    "option2": "Order 39 Rules 1 & 2",
+    "option3": "Order 7 Rule 11",
+    "option4": "Order 14 Rule 1",
+    "answer": 2,
+    "category": "CPC (Civil Procedure)"
+  },
+  {
+    "id": 16,
+    "question": "Under Section 438 of CrPC (Section 482 BNSS), which courts have jurisdiction to grant Anticipatory Bail?",
+    "option1": "Chief Judicial Magistrate Court only",
+    "option2": "High Court or Court of Session",
+    "option3": "Sub-Divisional Magistrate",
+    "option4": "Supreme Court directly only",
+    "answer": 2,
+    "category": "CrPC & BNSS"
+  },
+  {
+    "id": 17,
+    "question": "Under Section 125 of CrPC (Section 144 BNSS), who can claim statutory monthly maintenance?",
+    "option1": "Wife unable to maintain herself",
+    "option2": "Legitimate or illegitimate minor children",
+    "option3": "Parents unable to maintain themselves",
+    "option4": "All of the above",
+    "answer": 4,
+    "category": "CrPC & BNSS"
+  },
+  {
+    "id": 18,
+    "question": "What is the fundamental difference between Section 299 (Culpable Homicide) and Section 300 (Murder) of IPC (BNS 100/101)?",
+    "option1": "The degree of probability that the act will cause death",
+    "option2": "The weapon used",
+    "option3": "The location of the crime",
+    "option4": "The number of attackers",
+    "answer": 1,
+    "category": "IPC & BNS"
+  },
+  {
+    "id": 19,
+    "question": "Which landmark judgment of the Supreme Court held that the 'Right to Privacy' is a Fundamental Right under Article 21 of the Constitution?",
+    "option1": "Kesavananda Bharati v. State of Kerala",
+    "option2": "Justice K.S. Puttaswamy v. Union of India (2017)",
+    "option3": "Maneka Gandhi v. Union of India",
+    "option4": "D.K. Basu v. State of West Bengal",
+    "answer": 2,
+    "category": "Constitution"
+  },
+  {
+    "id": 20,
+    "question": "Under Article 226 of the Constitution, High Courts can issue writs for enforcement of:",
+    "option1": "Fundamental Rights only",
+    "option2": "Fundamental Rights as well as any other legal rights",
+    "option3": "Election disputes only",
+    "option4": "Tax penalties only",
+    "answer": 2,
+    "category": "Constitution"
+  },
+  {
+    "id": 21,
+    "question": "Which writ literally translates to 'We Command' and is issued to compel a public official to perform a statutory public duty?",
+    "option1": "Habeas Corpus",
+    "option2": "Mandamus",
+    "option3": "Certiorari",
+    "option4": "Quo Warranto",
+    "answer": 2,
+    "category": "Constitution"
+  },
+  {
+    "id": 22,
+    "question": "Under Section 96 of the Indian Penal Code (BNS Section 34), acts done in the exercise of the right of private defence:",
+    "option1": "Are punishable with fine",
+    "option2": "Are not an offence",
+    "option3": "Carry 6 months detention",
+    "option4": "Require prior police sanction",
+    "answer": 2,
+    "category": "IPC & BNS"
+  },
+  {
+    "id": 23,
+    "question": "What is the time limit for an advocate to pass the All India Bar Examination (AIBE) from provisional state enrollment?",
+    "option1": "6 months",
+    "option2": "2 years",
+    "option3": "5 years",
+    "option4": "10 years",
+    "answer": 2,
+    "category": "Bar Council & AIBE"
+  },
+  {
+    "id": 24,
+    "question": "Under Order 7 Rule 11 of the CPC, a civil plaint shall be rejected where it:",
+    "option1": "Does not disclose a cause of action or is barred by any law",
+    "option2": "Is typed in Hindi",
+    "option3": "Has only one witness",
+    "option4": "Is filed without advance fee receipt",
+    "answer": 1,
+    "category": "CPC (Civil Procedure)"
+  },
+  {
+    "id": 25,
+    "question": "Under Section 482 of CrPC (Section 528 BNSS), the High Court exercises inherent powers to:",
+    "option1": "Sentence without trial",
+    "option2": "Prevent abuse of the process of any court and secure the ends of justice",
+    "option3": "Issue legislative ordinances",
+    "option4": "Collect court taxes",
+    "answer": 2,
+    "category": "CrPC & BNSS"
   }
 ]

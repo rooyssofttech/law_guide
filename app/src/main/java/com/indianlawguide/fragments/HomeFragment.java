@@ -118,12 +118,55 @@ public class HomeFragment extends Fragment {
             Navigation.findNavController(v).navigate(R.id.action_home_to_quiz);
         });
 
+        binding.btnQuickTranslator.setOnClickListener(v -> showTranslatorDialog());
+
         binding.btnQuickFaq.setOnClickListener(v -> {
             Navigation.findNavController(v).navigate(R.id.action_home_to_faq);
         });
 
         binding.btnQuickHistory.setOnClickListener(v -> {
             Navigation.findNavController(v).navigate(R.id.action_home_to_history);
+        });
+    }
+
+    private void showTranslatorDialog() {
+        android.app.AlertDialog.Builder builder = new android.app.AlertDialog.Builder(requireContext());
+        builder.setTitle("Legal Translator (English ⇄ हिन्दी)");
+
+        android.widget.LinearLayout layout = new android.widget.LinearLayout(requireContext());
+        layout.setOrientation(android.widget.LinearLayout.VERTICAL);
+        layout.setPadding(40, 20, 40, 20);
+
+        android.widget.EditText input = new android.widget.EditText(requireContext());
+        input.setHint("Enter legal term (e.g. FIR, Bail, Habeas Corpus, जमानत)");
+        layout.addView(input);
+
+        android.widget.TextView tvResult = new android.widget.TextView(requireContext());
+        tvResult.setPadding(0, 30, 0, 10);
+        tvResult.setTextSize(14f);
+        tvResult.setText("Type a legal term or phrase above and tap Translate.");
+        layout.addView(tvResult);
+
+        builder.setView(layout);
+
+        builder.setPositiveButton("Translate", null);
+        builder.setNegativeButton("Close", (dialog, which) -> dialog.dismiss());
+
+        android.app.AlertDialog dialog = builder.create();
+        dialog.show();
+
+        // Prevent auto-dismiss on Translate click so user can query multiple terms
+        dialog.getButton(android.app.AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
+            String query = input.getText().toString().trim();
+            if (query.isEmpty()) {
+                input.setError("Please enter a term to translate");
+                return;
+            }
+            com.indianlawguide.utils.LegalTranslatorHelper.TranslationResult result =
+                com.indianlawguide.utils.LegalTranslatorHelper.translate(query);
+
+            String formatted = "• Translated:\n" + result.translated + "\n\n• Context: " + result.legalContext;
+            tvResult.setText(formatted);
         });
     }
 

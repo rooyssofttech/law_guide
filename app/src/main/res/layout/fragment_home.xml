@@ -176,21 +176,19 @@
                 android:text="@string/quick_access"
                 android:textColor="?attr/colorOnSurface"
                 android:textSize="16sp"
-                android:textStyle="bold" />
-
-            <LinearLayout
+                android:textStyle="bold" />            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
                 android:orientation="horizontal"
-                android:weightSum="3">
+                android:weightSum="4">
 
                 <!-- Quiz Button -->
                 <com.google.android.material.card.MaterialCardView
                     android:id="@+id/btnQuickQuiz"
                     android:layout_width="0dp"
                     android:layout_height="84dp"
-                    android:layout_marginEnd="4dp"
+                    android:layout_marginEnd="3dp"
                     android:layout_weight="1"
                     android:clickable="true"
                     android:focusable="true"
@@ -205,11 +203,11 @@
                         android:layout_height="match_parent"
                         android:gravity="center"
                         android:orientation="vertical"
-                        android:padding="8dp">
+                        android:padding="6dp">
 
                         <ImageView
-                            android:layout_width="26dp"
-                            android:layout_height="26dp"
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
                             android:src="@drawable/ic_quiz"
                             app:tint="?attr/colorPrimary" />
 
@@ -219,7 +217,47 @@
                             android:layout_marginTop="6dp"
                             android:text="@string/tool_quiz"
                             android:textColor="?attr/colorOnSurface"
-                            android:textSize="12sp"
+                            android:textSize="11sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- Translator Button -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/btnQuickTranslator"
+                    android:layout_width="0dp"
+                    android:layout_height="84dp"
+                    android:layout_marginStart="3dp"
+                    android:layout_marginEnd="3dp"
+                    android:layout_weight="1"
+                    android:clickable="true"
+                    android:focusable="true"
+                    app:cardBackgroundColor="?attr/colorSurfaceVariant"
+                    app:cardCornerRadius="14dp"
+                    app:cardElevation="0dp"
+                    app:strokeColor="?attr/colorOutline"
+                    app:strokeWidth="0.5dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        android:padding="6dp">
+
+                        <ImageView
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:src="@drawable/ic_tts"
+                            app:tint="?attr/colorPrimary" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:text="Translate"
+                            android:textColor="?attr/colorOnSurface"
+                            android:textSize="11sp"
                             android:textStyle="bold" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
@@ -229,8 +267,8 @@
                     android:id="@+id/btnQuickFaq"
                     android:layout_width="0dp"
                     android:layout_height="84dp"
-                    android:layout_marginStart="4dp"
-                    android:layout_marginEnd="4dp"
+                    android:layout_marginStart="3dp"
+                    android:layout_marginEnd="3dp"
                     android:layout_weight="1"
                     android:clickable="true"
                     android:focusable="true"
@@ -245,11 +283,11 @@
                         android:layout_height="match_parent"
                         android:gravity="center"
                         android:orientation="vertical"
-                        android:padding="8dp">
+                        android:padding="6dp">
 
                         <ImageView
-                            android:layout_width="26dp"
-                            android:layout_height="26dp"
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
                             android:src="@drawable/ic_emergency"
                             app:tint="?attr/colorSecondary" />
 
@@ -259,7 +297,7 @@
                             android:layout_marginTop="6dp"
                             android:text="@string/tool_faqs"
                             android:textColor="?attr/colorOnSurface"
-                            android:textSize="12sp"
+                            android:textSize="11sp"
                             android:textStyle="bold" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
@@ -269,7 +307,7 @@
                     android:id="@+id/btnQuickHistory"
                     android:layout_width="0dp"
                     android:layout_height="84dp"
-                    android:layout_marginStart="4dp"
+                    android:layout_marginStart="3dp"
                     android:layout_weight="1"
                     android:clickable="true"
                     android:focusable="true"
@@ -284,11 +322,11 @@
                         android:layout_height="match_parent"
                         android:gravity="center"
                         android:orientation="vertical"
-                        android:padding="8dp">
+                        android:padding="6dp">
 
                         <ImageView
-                            android:layout_width="26dp"
-                            android:layout_height="26dp"
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
                             android:src="@drawable/ic_history"
                             app:tint="?attr/colorTertiary" />
 
@@ -298,11 +336,10 @@
                             android:layout_marginTop="6dp"
                             android:text="@string/tool_history"
                             android:textColor="?attr/colorOnSurface"
-                            android:textSize="12sp"
+                            android:textSize="11sp"
                             android:textStyle="bold" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
-
             </LinearLayout>
 
             <!-- Legal Categories Header -->

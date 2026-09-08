@@ -22,9 +22,9 @@ public class SplashActivity extends AppCompatActivity {
         binding = ActivitySplashBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
-        // Gentle fade-in animation
+        // Gentle fast fade-in animation
         Animation fadeIn = new AlphaAnimation(0.0f, 1.0f);
-        fadeIn.setDuration(700);
+        fadeIn.setDuration(300);
         binding.imgLogo.startAnimation(fadeIn);
 
         new Handler(Looper.getMainLooper()).postDelayed(() -> {
@@ -40,6 +40,6 @@ public class SplashActivity extends AppCompatActivity {
                 finish();
                 overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
             }
-        }, 1500);
+        }, 400);
     }
 }

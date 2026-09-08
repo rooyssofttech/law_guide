@@ -66,10 +66,11 @@ public class HomeViewModel extends AndroidViewModel {
         list.add(new CategoryModel("Cyber Crime", "💳", R.color.cat_cyber, Math.max(countMap.getOrDefault("Cyber Crime", 0), 8)));
         list.add(new CategoryModel("Medical Rights", "🏥", R.color.cat_medical, Math.max(countMap.getOrDefault("Medical Rights", 0), 6)));
         list.add(new CategoryModel("Banking Rights", "🏦", R.color.cat_banking, Math.max(countMap.getOrDefault("Banking Rights", 0), 6)));
-        list.add(new CategoryModel("Constitution", "📜", R.color.cat_constitution, Math.max(countMap.getOrDefault("Constitution", 0), 8)));
-        list.add(new CategoryModel("Bharatiya Nyaya Sanhita", "⚖", R.color.cat_bns, Math.max(countMap.getOrDefault("Bharatiya Nyaya Sanhita", 0), 8)));
-        list.add(new CategoryModel("Bharatiya Nagarik Suraksha Sanhita", "📄", R.color.cat_bnss, Math.max(countMap.getOrDefault("Bharatiya Nagarik Suraksha Sanhita", 0), 8)));
-        list.add(new CategoryModel("Bharatiya Sakshya Adhiniyam", "📖", R.color.cat_bsa, Math.max(countMap.getOrDefault("Bharatiya Sakshya Adhiniyam", 0), 6)));
+        list.add(new CategoryModel("Constitution", "📜", R.color.cat_constitution, Math.max(countMap.getOrDefault("Constitution", 0), 12)));
+        list.add(new CategoryModel("Bar Council & AIBE", "🎓", R.color.cat_property, Math.max(countMap.getOrDefault("Bar Council & AIBE", 0), 8)));
+        list.add(new CategoryModel("Bharatiya Nyaya Sanhita", "⚖", R.color.cat_bns, Math.max(countMap.getOrDefault("Bharatiya Nyaya Sanhita", 0), 10)));
+        list.add(new CategoryModel("Bharatiya Nagarik Suraksha Sanhita", "📄", R.color.cat_bnss, Math.max(countMap.getOrDefault("Bharatiya Nagarik Suraksha Sanhita", 0), 10)));
+        list.add(new CategoryModel("Bharatiya Sakshya Adhiniyam", "📖", R.color.cat_bsa, Math.max(countMap.getOrDefault("Bharatiya Sakshya Adhiniyam", 0), 8)));
         return list;
     }
 }

@@ -29,34 +29,34 @@
     <color name="md_theme_light_onSurfaceVariant">#46464F</color>
     <color name="md_theme_light_outline">#777680</color>
 
-    <!-- Dark Theme Palette: Deep Midnight Navy & Vibrant Electric Blue -->
-    <color name="md_theme_dark_primary">#3B82F6</color>
-    <color name="md_theme_dark_onPrimary">#0F172A</color>
-    <color name="md_theme_dark_primaryContainer">#1E3A8A</color>
-    <color name="md_theme_dark_onPrimaryContainer">#DBEAFE</color>
+    <!-- Dark Theme Palette: Material 3 Indigo (Unified with Gallery) -->
+    <color name="md_theme_dark_primary">#BCC2FF</color>
+    <color name="md_theme_dark_onPrimary">#00189B</color>
+    <color name="md_theme_dark_primaryContainer">#1F35C7</color>
+    <color name="md_theme_dark_onPrimaryContainer">#DFE0FF</color>
 
-    <color name="md_theme_dark_secondary">#38BDF8</color>
-    <color name="md_theme_dark_onSecondary">#082F49</color>
-    <color name="md_theme_dark_secondaryContainer">#0369A1</color>
-    <color name="md_theme_dark_onSecondaryContainer">#E0F2FE</color>
+    <color name="md_theme_dark_secondary">#C5C4DD</color>
+    <color name="md_theme_dark_onSecondary">#2E2F42</color>
+    <color name="md_theme_dark_secondaryContainer">#444559</color>
+    <color name="md_theme_dark_onSecondaryContainer">#E1E0F9</color>
 
-    <color name="md_theme_dark_tertiary">#2DD4BF</color>
-    <color name="md_theme_dark_onTertiary">#042F2E</color>
-    <color name="md_theme_dark_tertiaryContainer">#115E59</color>
-    <color name="md_theme_dark_onTertiaryContainer">#CCFBF1</color>
+    <color name="md_theme_dark_tertiary">#E8B9D5</color>
+    <color name="md_theme_dark_onTertiary">#46263B</color>
+    <color name="md_theme_dark_tertiaryContainer">#5E3C52</color>
+    <color name="md_theme_dark_onTertiaryContainer">#FFD7EE</color>
 
-    <color name="md_theme_dark_error">#F87171</color>
-    <color name="md_theme_dark_onError">#450A0A</color>
-    <color name="md_theme_dark_errorContainer">#991B1B</color>
-    <color name="md_theme_dark_onErrorContainer">#FEE2E2</color>
+    <color name="md_theme_dark_error">#FFB4AB</color>
+    <color name="md_theme_dark_onError">#690005</color>
+    <color name="md_theme_dark_errorContainer">#93000A</color>
+    <color name="md_theme_dark_onErrorContainer">#FFDAD6</color>
 
-    <color name="md_theme_dark_background">#0B0F19</color>
-    <color name="md_theme_dark_onBackground">#F1F5F9</color>
-    <color name="md_theme_dark_surface">#111827</color>
-    <color name="md_theme_dark_onSurface">#F1F5F9</color>
-    <color name="md_theme_dark_surfaceVariant">#1F2937</color>
-    <color name="md_theme_dark_onSurfaceVariant">#94A3B8</color>
-    <color name="md_theme_dark_outline">#374151</color>
+    <color name="md_theme_dark_background">#111216</color>
+    <color name="md_theme_dark_onBackground">#E4E1E6</color>
+    <color name="md_theme_dark_surface">#1A1B1F</color>
+    <color name="md_theme_dark_onSurface">#E4E1E6</color>
+    <color name="md_theme_dark_surfaceVariant">#25272F</color>
+    <color name="md_theme_dark_onSurfaceVariant">#C7C5D0</color>
+    <color name="md_theme_dark_outline">#91909A</color>
 
     <!-- Category Specific Vibrant Colors -->
     <color name="cat_police">#2563EB</color>

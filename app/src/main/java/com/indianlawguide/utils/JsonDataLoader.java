@@ -60,16 +60,14 @@ public class JsonDataLoader {
             }
 
             // 4. Seed Quizzes
-            if (database.quizDao().getCount() == 0) {
-                InputStream isQuizzes = context.getAssets().open("json/quizzes_seed.json");
-                Type quizListType = new TypeToken<List<QuizEntity>>() {}.getType();
-                List<QuizEntity> quizzes = gson.fromJson(new InputStreamReader(isQuizzes, StandardCharsets.UTF_8), quizListType);
-                if (quizzes != null && !quizzes.isEmpty()) {
-                    database.quizDao().insertAll(quizzes);
-                    Log.d(TAG, "Seeded " + quizzes.size() + " Quizzes.");
-                }
-                isQuizzes.close();
+            InputStream isQuizzes = context.getAssets().open("json/quizzes_seed.json");
+            Type quizListType = new TypeToken<List<QuizEntity>>() {}.getType();
+            List<QuizEntity> quizzes = gson.fromJson(new InputStreamReader(isQuizzes, StandardCharsets.UTF_8), quizListType);
+            if (quizzes != null && !quizzes.isEmpty()) {
+                database.quizDao().insertAll(quizzes);
+                Log.d(TAG, "Synced " + quizzes.size() + " Quizzes.");
             }
+            isQuizzes.close();
 
         } catch (Exception e) {
             Log.e(TAG, "Error seeding database from JSON assets", e);
