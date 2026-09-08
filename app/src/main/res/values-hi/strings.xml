@@ -134,7 +134,7 @@
     <string name="setting_clear_data">ऐप स्टोरेज रीसेट करें</string>
     <string name="setting_about">ऐप के बारे में और अस्वीकरण</string>
     <string name="about_title">लॉ गाइड के बारे में</string>
-    <string name="app_version_name">v1.0.0.2 (प्रोडक्शन बिल्ड)</string>
+    <string name="app_version_name">v1.1.0 (प्रोडक्शन बिल्ड)</string>
     <string name="app_license">MIT लाइसेंस के तहत। 100% मुफ्त और ओपन सोर्स।</string>
     <string name="app_data_sources">डेटा स्रोत: भारत का संविधान, भारतीय न्याय संहिता 2023, भारतीय नागरिक सुरक्षा संहिता 2023, भारतीय साक्ष्य अधिनियम 2023, मोटर वाहन अधिनियम, उपभोक्ता संरक्षण अधिनियम 2019, POSH अधिनियम 2013, और सर्वोच्च न्यायालय के ऐतिहासिक निर्णय।</string>
     <string name="privacy_title">गोपनीयता की गारंटी</string>
