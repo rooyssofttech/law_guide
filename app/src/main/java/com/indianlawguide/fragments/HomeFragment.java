@@ -83,6 +83,14 @@ public class HomeFragment extends Fragment {
             Navigation.findNavController(v).navigate(R.id.action_home_to_search, args);
         });
 
+        // 1-Tap Language Toggle (English <-> Hindi)
+        boolean isHindi = com.indianlawguide.utils.LocaleHelper.isHindi(requireContext());
+        binding.btnToggleLanguage.setText(isHindi ? "English" : "हिन्दी");
+        binding.btnToggleLanguage.setOnClickListener(v -> {
+            String targetLang = com.indianlawguide.utils.LocaleHelper.isHindi(requireContext()) ? "en" : "hi";
+            com.indianlawguide.utils.LocaleHelper.setLocale(requireActivity(), targetLang);
+        });
+
         // 112 Quick Helpline
         binding.btnQuickEmergency.setOnClickListener(v -> {
             Intent intent = new Intent(Intent.ACTION_DIAL);
@@ -99,12 +107,20 @@ public class HomeFragment extends Fragment {
             }
         });
 
-        // 3-Dots Overflow Menu (About)
+        // 3-Dots Overflow Menu (Theme & About)
         binding.btnHomeMore.setOnClickListener(v -> {
             androidx.appcompat.widget.PopupMenu popup = new androidx.appcompat.widget.PopupMenu(requireContext(), binding.btnHomeMore);
             popup.getMenuInflater().inflate(R.menu.menu_home_overflow, popup.getMenu());
             popup.setOnMenuItemClickListener(item -> {
-                if (item.getItemId() == R.id.action_about) {
+                int itemId = item.getItemId();
+                if (itemId == R.id.action_toggle_theme) {
+                    com.indianlawguide.utils.DataStoreManager prefs = com.indianlawguide.utils.DataStoreManager.getInstance(requireContext());
+                    String current = prefs.getAppTheme();
+                    String newTheme = "dark".equalsIgnoreCase(current) ? "light" : "dark";
+                    prefs.setAppTheme(newTheme);
+                    com.indianlawguide.theme.ThemeHelper.applyTheme(newTheme);
+                    return true;
+                } else if (itemId == R.id.action_about) {
                     Navigation.findNavController(v).navigate(R.id.nav_about);
                     return true;
                 }

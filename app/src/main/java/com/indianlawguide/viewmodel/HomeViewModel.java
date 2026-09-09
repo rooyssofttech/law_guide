@@ -55,22 +55,22 @@ public class HomeViewModel extends AndroidViewModel {
 
     private List<CategoryModel> buildDefaultCategories(Map<String, Integer> countMap) {
         List<CategoryModel> list = new ArrayList<>();
-        list.add(new CategoryModel("Police Rights", "👮", R.color.cat_police, Math.max(countMap.getOrDefault("Police Rights", 0), 10)));
-        list.add(new CategoryModel("Traffic Laws", "🚗", R.color.cat_traffic, Math.max(countMap.getOrDefault("Traffic Laws", 0), 10)));
-        list.add(new CategoryModel("Women Rights", "👩", R.color.cat_women, Math.max(countMap.getOrDefault("Women Rights", 0), 10)));
-        list.add(new CategoryModel("Child Rights", "👶", R.color.cat_child, Math.max(countMap.getOrDefault("Child Rights", 0), 8)));
-        list.add(new CategoryModel("Property Laws", "🏠", R.color.cat_property, Math.max(countMap.getOrDefault("Property Laws", 0), 8)));
-        list.add(new CategoryModel("Tenant Rights", "🏢", R.color.cat_tenant, Math.max(countMap.getOrDefault("Tenant Rights", 0), 8)));
-        list.add(new CategoryModel("Employment Laws", "💼", R.color.cat_employment, Math.max(countMap.getOrDefault("Employment Laws", 0), 8)));
-        list.add(new CategoryModel("Consumer Rights", "🛒", R.color.cat_consumer, Math.max(countMap.getOrDefault("Consumer Rights", 0), 8)));
-        list.add(new CategoryModel("Cyber Crime", "💳", R.color.cat_cyber, Math.max(countMap.getOrDefault("Cyber Crime", 0), 8)));
-        list.add(new CategoryModel("Medical Rights", "🏥", R.color.cat_medical, Math.max(countMap.getOrDefault("Medical Rights", 0), 6)));
-        list.add(new CategoryModel("Banking Rights", "🏦", R.color.cat_banking, Math.max(countMap.getOrDefault("Banking Rights", 0), 6)));
-        list.add(new CategoryModel("Constitution", "📜", R.color.cat_constitution, Math.max(countMap.getOrDefault("Constitution", 0), 12)));
-        list.add(new CategoryModel("Bar Council & AIBE", "🎓", R.color.cat_property, Math.max(countMap.getOrDefault("Bar Council & AIBE", 0), 8)));
-        list.add(new CategoryModel("Bharatiya Nyaya Sanhita", "⚖", R.color.cat_bns, Math.max(countMap.getOrDefault("Bharatiya Nyaya Sanhita", 0), 10)));
-        list.add(new CategoryModel("Bharatiya Nagarik Suraksha Sanhita", "📄", R.color.cat_bnss, Math.max(countMap.getOrDefault("Bharatiya Nagarik Suraksha Sanhita", 0), 10)));
-        list.add(new CategoryModel("Bharatiya Sakshya Adhiniyam", "📖", R.color.cat_bsa, Math.max(countMap.getOrDefault("Bharatiya Sakshya Adhiniyam", 0), 8)));
+        list.add(new CategoryModel("Police Rights", "👮", R.color.cat_police, countMap.getOrDefault("Police Rights", 0)));
+        list.add(new CategoryModel("Traffic Laws", "🚗", R.color.cat_traffic, countMap.getOrDefault("Traffic Laws", 0)));
+        list.add(new CategoryModel("Women Rights", "👩", R.color.cat_women, countMap.getOrDefault("Women Rights", 0)));
+        list.add(new CategoryModel("Child Rights", "👶", R.color.cat_child, countMap.getOrDefault("Child Rights", 0)));
+        list.add(new CategoryModel("Property Laws", "🏠", R.color.cat_property, countMap.getOrDefault("Property Laws", 0)));
+        list.add(new CategoryModel("Tenant Rights", "🏢", R.color.cat_tenant, countMap.getOrDefault("Tenant Rights", 0)));
+        list.add(new CategoryModel("Employment Laws", "💼", R.color.cat_employment, countMap.getOrDefault("Employment Laws", 0)));
+        list.add(new CategoryModel("Consumer Rights", "🛒", R.color.cat_consumer, countMap.getOrDefault("Consumer Rights", 0)));
+        list.add(new CategoryModel("Cyber Crime", "💳", R.color.cat_cyber, countMap.getOrDefault("Cyber Crime", 0)));
+        list.add(new CategoryModel("Medical Rights", "🏥", R.color.cat_medical, countMap.getOrDefault("Medical Rights", 0)));
+        list.add(new CategoryModel("Banking Rights", "🏦", R.color.cat_banking, countMap.getOrDefault("Banking Rights", 0)));
+        list.add(new CategoryModel("Constitution", "📜", R.color.cat_constitution, countMap.getOrDefault("Constitution", 0)));
+        list.add(new CategoryModel("Bar Council & AIBE", "🎓", R.color.cat_property, countMap.getOrDefault("Bar Council & AIBE", 0)));
+        list.add(new CategoryModel("Bharatiya Nyaya Sanhita", "⚖", R.color.cat_bns, countMap.getOrDefault("Bharatiya Nyaya Sanhita", 0)));
+        list.add(new CategoryModel("Bharatiya Nagarik Suraksha Sanhita", "📄", R.color.cat_bnss, countMap.getOrDefault("Bharatiya Nagarik Suraksha Sanhita", 0)));
+        list.add(new CategoryModel("Bharatiya Sakshya Adhiniyam", "📖", R.color.cat_bsa, countMap.getOrDefault("Bharatiya Sakshya Adhiniyam", 0)));
         return list;
     }
 }

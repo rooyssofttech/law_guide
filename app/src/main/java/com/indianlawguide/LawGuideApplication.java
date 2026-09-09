@@ -24,11 +24,10 @@ public class LawGuideApplication extends Application {
         DataStoreManager prefs = DataStoreManager.getInstance(this);
         ThemeHelper.applyTheme(prefs.getAppTheme());
 
-        // 2. Initialize Room Database & Seed if empty
+        // 2. Initialize Room Database & Sync Seeds if needed
         AppDatabase.databaseWriteExecutor.execute(() -> {
             AppDatabase db = AppDatabase.getInstance(this);
-            // Trigger check
-            db.lawDao().getCount();
+            com.indianlawguide.utils.JsonDataLoader.seedDatabase(this, db);
         });
 
         // 3. Schedule Daily Legal Tip Worker via WorkManager (Offline periodic task)

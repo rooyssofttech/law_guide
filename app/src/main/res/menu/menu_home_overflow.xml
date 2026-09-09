@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
     <item
+        android:id="@+id/action_toggle_theme"
+        android:icon="@drawable/ic_share"
+        android:title="Toggle Theme (Dark / Light)" />
+    <item
         android:id="@+id/action_about"
         android:icon="@drawable/ic_info"
         android:title="About" />
