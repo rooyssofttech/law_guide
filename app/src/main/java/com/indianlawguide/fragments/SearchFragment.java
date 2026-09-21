@@ -23,11 +23,14 @@ import com.google.android.material.chip.Chip;
 import com.indianlawguide.R;
 import com.indianlawguide.adapters.LawCardAdapter;
 import com.indianlawguide.adapters.OnlineSearchAdapter;
+import com.indianlawguide.adapters.SupremeCourtCardAdapter;
 import com.indianlawguide.constants.AppConstants;
 import com.indianlawguide.database.entities.LawEntity;
 import com.indianlawguide.databinding.FragmentSearchBinding;
-import com.indianlawguide.utils.AiLegalEngine;
+import com.indianlawguide.utils.LocaleHelper;
 import com.indianlawguide.utils.OnlineLegalSearchHelper;
+import com.indianlawguide.utils.OpenNyAiSearchHelper;
+import com.indianlawguide.utils.SupremeCourtApiService;
 import com.indianlawguide.viewmodel.SearchViewModel;
 
 import java.util.ArrayList;
@@ -39,6 +42,7 @@ public class SearchFragment extends Fragment {
     private FragmentSearchBinding binding;
     private SearchViewModel viewModel;
     private LawCardAdapter offlineAdapter;
+    private SupremeCourtCardAdapter sciAdapter;
     private OnlineSearchAdapter onlineAdapter;
 
     private final ActivityResultLauncher<Intent> voiceLauncher = registerForActivityResult(
@@ -68,6 +72,7 @@ public class SearchFragment extends Fragment {
 
         viewModel = new ViewModelProvider(this).get(SearchViewModel.class);
 
+        setupTopBarLanguageSwitcher();
         setupRecyclerViews();
         setupSearchInput();
         setupRecentSearches();
@@ -78,13 +83,27 @@ public class SearchFragment extends Fragment {
         }
     }
 
+    private void setupTopBarLanguageSwitcher() {
+        boolean isHindi = LocaleHelper.isHindi(requireContext());
+        binding.btnToggleSearchLanguage.setText(isHindi ? "🇬🇧 English" : "🇮🇳 हिन्दी");
+        binding.btnToggleSearchLanguage.setOnClickListener(v -> {
+            String targetLang = LocaleHelper.isHindi(requireContext()) ? "en" : "hi";
+            LocaleHelper.setLocale(requireActivity(), targetLang);
+        });
+    }
+
     private void setupRecyclerViews() {
-        // Offline Recycler
+        // 1. Offline Verified Recycler
         offlineAdapter = new LawCardAdapter(this::onLawClicked);
         binding.rvOfflineResults.setLayoutManager(new LinearLayoutManager(requireContext()));
         binding.rvOfflineResults.setAdapter(offlineAdapter);
 
-        // Online Recycler
+        // 2. Supreme Court of India API Recycler
+        sciAdapter = new SupremeCourtCardAdapter();
+        binding.rvSupremeCourtResults.setLayoutManager(new LinearLayoutManager(requireContext()));
+        binding.rvSupremeCourtResults.setAdapter(sciAdapter);
+
+        // 3. Online Web Search Recycler
         onlineAdapter = new OnlineSearchAdapter();
         binding.rvOnlineResults.setLayoutManager(new LinearLayoutManager(requireContext()));
         binding.rvOnlineResults.setAdapter(onlineAdapter);
@@ -121,24 +140,76 @@ public class SearchFragment extends Fragment {
 
     private void hideAllResults() {
         binding.cardAiResponse.setVisibility(View.GONE);
+        binding.layoutSupremeCourtSection.setVisibility(View.GONE);
         binding.layoutOfflineSection.setVisibility(View.GONE);
         binding.layoutOnlineSection.setVisibility(View.GONE);
         binding.layoutEmptyResults.setVisibility(View.GONE);
     }
 
     private void executeAiAndOnlineSearch(String query) {
-        // 1. AI Legal Engine Summary
-        AiLegalEngine.AiResponse aiResp = AiLegalEngine.generateLegalAdvice(query);
-        if (aiResp != null) {
-            binding.cardAiResponse.setVisibility(View.VISIBLE);
-            binding.tvAiVerdict.setText(aiResp.getVerdict());
-            binding.tvAiSection.setText("• Statutory Basis: " + aiResp.getLegalSection());
-            binding.tvAiAdvice.setText(aiResp.getActionableAdvice());
-        } else {
-            binding.cardAiResponse.setVisibility(View.GONE);
-        }
+        boolean isHindi = LocaleHelper.isHindi(requireContext());
 
-        // 2. Online Live Search (if connected)
+        // 1. OpenNyAI Free & Token-Free Legal Analysis Engine
+        OpenNyAiSearchHelper.searchAndAnalyze(requireContext(), query, new OpenNyAiSearchHelper.OpenNyAiCallback() {
+            @Override
+            public void onResult(OpenNyAiSearchHelper.OpenNyAiResult result) {
+                if (getActivity() != null) {
+                    getActivity().runOnUiThread(() -> {
+                        if (binding != null && !binding.etSearchInput.getText().toString().trim().isEmpty()) {
+                            binding.cardAiResponse.setVisibility(View.VISIBLE);
+                            binding.tvOpenNyAiBadge.setText(isHindi ? "⚡ OpenNyAI विधिक विश्लेषण" : "⚡ OpenNyAI Free Legal Engine");
+                            binding.tvOpenNyAiTag.setText(isHindi ? "टोकन-मुक्त एआई" : "Token-Free AI Analysis");
+                            binding.tvAiVerdict.setText(result.getCitizenRight());
+                            binding.tvAiSection.setText((isHindi ? "• लागू अधिनियम व धारा: " : "• Statutory Basis: ") + result.getStatutoryBasis());
+                            binding.tvAiPrecedent.setText((isHindi ? "• न्यायिक नज़ीर: " : "• Judicial Ratio: ") + result.getJudicialRatio());
+                            binding.tvAiAdvice.setText(result.getActionableAdvice());
+                            binding.tvAiPenalty.setText(result.getPenaltyOrHelpline());
+                        }
+                    });
+                }
+            }
+
+            @Override
+            public void onError(String message) {
+                // Ignore gracefully
+            }
+        });
+
+        // 2. Supreme Court of India Free API Rules & Orders Fetcher
+        SupremeCourtApiService.fetchSupremeCourtRules(requireContext(), query, new SupremeCourtApiService.SupremeCourtCallback() {
+            @Override
+            public void onSuccess(List<SupremeCourtApiService.SupremeCourtItem> items) {
+                if (getActivity() != null) {
+                    getActivity().runOnUiThread(() -> {
+                        if (binding != null && !binding.etSearchInput.getText().toString().trim().isEmpty()) {
+                            binding.layoutSupremeCourtSection.setVisibility(View.VISIBLE);
+                            binding.tvSciStatusBadge.setText(isHindi ? "सुप्रीम कोर्ट नियम (" + items.size() + ")" : "SCI Free API (" + items.size() + ")");
+                            binding.tvSciSectionTitle.setText(isHindi ? "🏛️ सर्वोच्च न्यायालय नियम व नज़ीर" : "🏛️ Supreme Court Rules & Precedents");
+                            sciAdapter.setItems(items);
+                        }
+                    });
+                }
+            }
+
+            @Override
+            public void onOfflineFallback(List<SupremeCourtApiService.SupremeCourtItem> cachedItems) {
+                if (getActivity() != null) {
+                    getActivity().runOnUiThread(() -> {
+                        if (binding != null && !binding.etSearchInput.getText().toString().trim().isEmpty()) {
+                            binding.layoutSupremeCourtSection.setVisibility(View.VISIBLE);
+                            binding.tvSciStatusBadge.setText(isHindi ? "सुप्रीम कोर्ट ऑफ़लाइन नियम (" + cachedItems.size() + ")" : "SCI Curated Rules (" + cachedItems.size() + ")");
+                            binding.tvSciSectionTitle.setText(isHindi ? "🏛️ सर्वोच्च न्यायालय नियम व नज़ीर" : "🏛️ Supreme Court Rules & Precedents");
+                            sciAdapter.setItems(cachedItems);
+                        }
+                    });
+                }
+            }
+
+            @Override
+            public void onError(String error) {}
+        });
+
+        // 3. Online Live Search (IndiaCode / Gazette backup)
         OnlineLegalSearchHelper.searchOnline(requireContext(), query, new OnlineLegalSearchHelper.SearchCallback() {
             @Override
             public void onOnlineResults(List<OnlineLegalSearchHelper.OnlineLegalItem> results) {
@@ -146,7 +217,7 @@ public class SearchFragment extends Fragment {
                     getActivity().runOnUiThread(() -> {
                         if (binding != null && !binding.etSearchInput.getText().toString().trim().isEmpty()) {
                             binding.layoutOnlineSection.setVisibility(View.VISIBLE);
-                            binding.tvOnlineStatusBadge.setText("Live Web Results (" + results.size() + ")");
+                            binding.tvOnlineStatusBadge.setText(isHindi ? "लाइव वेब (" + results.size() + ")" : "Live Web (" + results.size() + ")");
                             onlineAdapter.setItems(results);
                         }
                     });
@@ -159,11 +230,12 @@ public class SearchFragment extends Fragment {
                     getActivity().runOnUiThread(() -> {
                         if (binding != null && !binding.etSearchInput.getText().toString().trim().isEmpty()) {
                             binding.layoutOnlineSection.setVisibility(View.VISIBLE);
-                            binding.tvOnlineStatusBadge.setText("Offline Mode");
+                            binding.tvOnlineStatusBadge.setText(isHindi ? "ऑफ़लाइन मोड" : "Offline Mode");
                             List<OnlineLegalSearchHelper.OnlineLegalItem> offlineNotice = new ArrayList<>();
                             offlineNotice.add(new OnlineLegalSearchHelper.OnlineLegalItem(
-                                "Offline Search Active",
-                                "Device is currently offline. All primary Indian laws, sections, and citizen rights are fully searchable from the local database.",
+                                isHindi ? "ऑफ़लाइन खोज सक्रिय" : "Offline Search Active",
+                                isHindi ? "डिवाइस ऑफ़लाइन है। सभी मुख्य भारतीय कानून, धाराएं और नागरिक अधिकार स्थानीय डेटाबेस से पूरी तरह खोजने योग्य हैं।"
+                                        : "Device is currently offline. All primary Indian laws, sections, and citizen rights are fully searchable from the local database.",
                                 ""
                             ));
                             onlineAdapter.setItems(offlineNotice);
@@ -173,9 +245,7 @@ public class SearchFragment extends Fragment {
             }
 
             @Override
-            public void onError(String message) {
-                // Ignore network errors gracefully
-            }
+            public void onError(String message) {}
         });
     }
 
@@ -216,6 +286,8 @@ public class SearchFragment extends Fragment {
     }
 
     private void setupObservers() {
+        boolean isHindi = LocaleHelper.isHindi(requireContext());
+
         viewModel.getSearchResults().observe(getViewLifecycleOwner(), results -> {
             String query = binding.etSearchInput.getText().toString().trim();
             if (query.isEmpty()) {
@@ -224,7 +296,8 @@ public class SearchFragment extends Fragment {
             } else if (results != null && !results.isEmpty()) {
                 offlineAdapter.setLaws(results);
                 binding.layoutOfflineSection.setVisibility(View.VISIBLE);
-                binding.tvOfflineCountBadge.setText(results.size() + " Found");
+                String foundSuffix = isHindi ? " मिले" : " Found";
+                binding.tvOfflineCountBadge.setText(results.size() + foundSuffix);
                 binding.layoutEmptyResults.setVisibility(View.GONE);
                 viewModel.saveRecentSearch(query);
             } else {
@@ -241,9 +314,7 @@ public class SearchFragment extends Fragment {
             intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE, Locale.getDefault());
             intent.putExtra(RecognizerIntent.EXTRA_PROMPT, getString(R.string.voice_search_prompt));
             voiceLauncher.launch(intent);
-        } catch (Exception e) {
-            // Speech recognizer not available
-        }
+        } catch (Exception ignored) {}
     }
 
     private void onLawClicked(LawEntity law) {

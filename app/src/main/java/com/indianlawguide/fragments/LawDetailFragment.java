@@ -78,16 +78,17 @@ public class LawDetailFragment extends Fragment implements TtsHelper.TtsStateLis
     }
 
     private void bindLawData(LawEntity law) {
-        binding.tvDetailCategory.setText(law.getCategory());
+        android.content.Context context = requireContext();
+        binding.tvDetailCategory.setText(law.getCategory(context));
         binding.tvDetailLastUpdated.setText("Updated " + law.getLastUpdated());
-        binding.tvDetailTitle.setText(law.getTitle());
-        binding.tvDetailSummary.setText(law.getSummary());
-        binding.tvDetailDescription.setText(law.getDescription());
-        binding.tvDetailRights.setText(formatBulletPoints(law.getRights()));
-        binding.tvDetailDos.setText(formatBulletPoints(law.getDos()));
-        binding.tvDetailDonts.setText(formatBulletPoints(law.getDonts()));
-        binding.tvDetailLawNameAndSection.setText(law.getLawName() + " — " + law.getSection());
-        binding.tvDetailPunishment.setText(law.getPunishment());
+        binding.tvDetailTitle.setText(law.getTitle(context));
+        binding.tvDetailSummary.setText(law.getSummary(context));
+        binding.tvDetailDescription.setText(law.getDescription(context));
+        binding.tvDetailRights.setText(formatBulletPoints(law.getRights(context)));
+        binding.tvDetailDos.setText(formatBulletPoints(law.getDos(context)));
+        binding.tvDetailDonts.setText(formatBulletPoints(law.getDonts(context)));
+        binding.tvDetailLawNameAndSection.setText(law.getLawName(context) + " — " + law.getSection());
+        binding.tvDetailPunishment.setText(law.getPunishment(context));
         binding.tvDetailHelpline.setText(law.getHelpline());
 
         // Helpline Call Button
@@ -107,8 +108,8 @@ public class LawDetailFragment extends Fragment implements TtsHelper.TtsStateLis
         binding.btnShare.setOnClickListener(v -> {
             Intent sendIntent = new Intent();
             sendIntent.setAction(Intent.ACTION_SEND);
-            String shareContent = "⚖ *Indian Law Pocket Guide*\n\n*" + law.getTitle() + "*\n\n"
-                + law.getSummary() + "\n\n• *Law:* " + law.getLawName() + " (" + law.getSection() + ")\n"
+            String shareContent = "⚖ *Indian Law Pocket Guide*\n\n*" + law.getTitle(context) + "*\n\n"
+                + law.getSummary(context) + "\n\n• *Law:* " + law.getLawName(context) + " (" + law.getSection() + ")\n"
                 + "• *Helpline:* " + law.getHelpline() + "\n\n_Know your legal rights offline!_";
             sendIntent.putExtra(Intent.EXTRA_TEXT, shareContent);
             sendIntent.setType("text/plain");

@@ -58,38 +58,23 @@
                         android:textSize="11sp" />
                 </LinearLayout>
 
-                <!-- 1-Tap Language Switcher Button (English <-> Hindi) -->
+                <!-- Top Right Hindi & English Language Toggle Button -->
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnToggleLanguage"
-                    style="@style/Widget.Material3.Button.OutlinedButton"
-                    android:layout_width="wrap_content"
-                    android:layout_height="40dp"
-                    android:layout_marginEnd="6dp"
-                    android:text="EN | हिन्दी"
-                    android:textColor="?attr/colorPrimary"
-                    android:textSize="11.5sp"
-                    android:textStyle="bold"
-                    app:cornerRadius="20dp"
-                    app:icon="@drawable/ic_translate"
-                    app:iconSize="15dp"
-                    app:iconTint="?attr/colorPrimary"
-                    app:strokeColor="?attr/colorPrimary"
-                    app:strokeWidth="1dp" />
-
-                <!-- Emergency SOS Quick Button -->
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnQuickEmergency"
                     style="@style/Widget.Material3.Button.TonalButton"
                     android:layout_width="wrap_content"
-                    android:layout_height="40dp"
+                    android:layout_height="42dp"
                     android:layout_marginEnd="6dp"
-                    android:text="112 Helpline"
-                    android:textColor="?attr/colorError"
-                    android:textSize="12sp"
-                    app:cornerRadius="20dp"
-                    app:icon="@drawable/ic_emergency"
-                    app:iconSize="16dp"
-                    app:iconTint="?attr/colorError" />
+                    android:text="हिन्दी"
+                    android:textColor="?attr/colorPrimary"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    app:cornerRadius="21dp"
+                    app:icon="@drawable/ic_translate"
+                    app:iconSize="18dp"
+                    app:iconTint="?attr/colorPrimary"
+                    app:strokeColor="?attr/colorPrimary"
+                    app:strokeWidth="1.2dp" />
 
                 <!-- 3-Dots Overflow Menu -->
                 <ImageButton

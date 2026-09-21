@@ -71,15 +71,20 @@ public class LawCardAdapter extends RecyclerView.Adapter<LawCardAdapter.LawViewH
         }
 
         void bind(LawEntity item) {
-            binding.tvCategoryPill.setText(item.getCategory());
+            android.content.Context context = itemView.getContext();
+            String title = item.getTitle(context);
+            String summary = item.getSummary(context);
+            String category = item.getCategory(context);
+
+            binding.tvCategoryPill.setText(category);
             binding.tvLawSectionBadge.setText(item.getSection());
 
             if (!highlightQuery.isEmpty()) {
-                binding.tvLawTitle.setText(TextHighlightHelper.highlightText(item.getTitle(), highlightQuery));
-                binding.tvLawSummary.setText(TextHighlightHelper.highlightText(item.getSummary(), highlightQuery));
+                binding.tvLawTitle.setText(TextHighlightHelper.highlightText(title, highlightQuery));
+                binding.tvLawSummary.setText(TextHighlightHelper.highlightText(summary, highlightQuery));
             } else {
-                binding.tvLawTitle.setText(item.getTitle());
-                binding.tvLawSummary.setText(item.getSummary());
+                binding.tvLawTitle.setText(title);
+                binding.tvLawSummary.setText(summary);
             }
 
             binding.cardLaw.setOnClickListener(v -> {

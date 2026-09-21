@@ -58,9 +58,9 @@ public class HomeFragment extends Fragment {
         viewModel.getRandomDailyLaw().observe(getViewLifecycleOwner(), law -> {
             if (law != null) {
                 currentDailyLaw = law;
-                binding.tvDailyLawTitle.setText(law.getTitle());
-                binding.tvDailyLawSummary.setText(law.getSummary());
-                binding.tvDailyLawCategory.setText(law.getCategory());
+                binding.tvDailyLawTitle.setText(law.getTitle(requireContext()));
+                binding.tvDailyLawSummary.setText(law.getSummary(requireContext()));
+                binding.tvDailyLawCategory.setText(law.getCategory(requireContext()));
             }
         });
 
@@ -83,19 +83,12 @@ public class HomeFragment extends Fragment {
             Navigation.findNavController(v).navigate(R.id.action_home_to_search, args);
         });
 
-        // 1-Tap Language Toggle (English <-> Hindi)
+        // Top-Right Language Toggle Button (English <-> Hindi)
         boolean isHindi = com.indianlawguide.utils.LocaleHelper.isHindi(requireContext());
-        binding.btnToggleLanguage.setText(isHindi ? "English" : "हिन्दी");
+        binding.btnToggleLanguage.setText(isHindi ? "🇬🇧 English" : "🇮🇳 हिन्दी");
         binding.btnToggleLanguage.setOnClickListener(v -> {
             String targetLang = com.indianlawguide.utils.LocaleHelper.isHindi(requireContext()) ? "en" : "hi";
             com.indianlawguide.utils.LocaleHelper.setLocale(requireActivity(), targetLang);
-        });
-
-        // 112 Quick Helpline
-        binding.btnQuickEmergency.setOnClickListener(v -> {
-            Intent intent = new Intent(Intent.ACTION_DIAL);
-            intent.setData(Uri.parse("tel:112"));
-            startActivity(intent);
         });
 
         // Daily Law Card

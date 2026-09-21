@@ -64,9 +64,14 @@ public class CategoryAdapter extends RecyclerView.Adapter<CategoryAdapter.Catego
         }
 
         void bind(CategoryModel item) {
+            android.content.Context context = itemView.getContext();
+            boolean isHindi = com.indianlawguide.utils.LocaleHelper.isHindi(context);
+
             binding.tvCategoryEmoji.setText(item.getIconEmoji());
-            binding.tvCategoryTitle.setText(item.getName());
-            binding.tvLawCountBadge.setText(item.getLawCount() + " Topics");
+            binding.tvCategoryTitle.setText(item.getName(context));
+
+            String countSuffix = isHindi ? " विषय / कानून" : " Topics";
+            binding.tvLawCountBadge.setText(item.getLawCount() + countSuffix);
 
             binding.cardCategory.setOnClickListener(v -> {
                 if (listener != null) {

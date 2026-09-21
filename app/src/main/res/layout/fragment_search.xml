@@ -12,7 +12,7 @@
         android:layout_height="match_parent"
         android:orientation="vertical">
 
-        <!-- Top Title Bar -->
+        <!-- Top Title Bar with Top-Right Language Switcher -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -32,6 +32,23 @@
                 android:textColor="?attr/colorOnSurface"
                 android:textSize="18sp"
                 android:textStyle="bold" />
+
+            <!-- Top Right Hindi / English Switcher -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnToggleSearchLanguage"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:layout_width="wrap_content"
+                android:layout_height="38dp"
+                android:text="हिन्दी"
+                android:textColor="?attr/colorPrimary"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                app:cornerRadius="19dp"
+                app:icon="@drawable/ic_translate"
+                app:iconSize="16dp"
+                app:iconTint="?attr/colorPrimary"
+                app:strokeColor="?attr/colorPrimary"
+                app:strokeWidth="1dp" />
 
         </LinearLayout>
 
@@ -102,7 +119,7 @@
                 android:paddingEnd="16dp"
                 android:paddingBottom="72dp">
 
-            <!-- Card 1: AI Legal Assistant Summary Card -->
+            <!-- Card 1: OpenNyAI Free Legal Analysis Engine Card -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cardAiResponse"
                 android:layout_width="match_parent"
@@ -114,7 +131,7 @@
                 app:cardCornerRadius="16dp"
                 app:cardElevation="2dp"
                 app:strokeColor="@color/ai_card_accent"
-                app:strokeWidth="1dp"
+                app:strokeWidth="1.2dp"
                 tools:visibility="visible">
 
                 <LinearLayout
@@ -130,6 +147,7 @@
                         android:orientation="horizontal">
 
                         <TextView
+                            android:id="@+id/tvOpenNyAiBadge"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:background="@drawable/bg_badge_rounded"
@@ -137,7 +155,7 @@
                             android:paddingTop="3dp"
                             android:paddingEnd="8dp"
                             android:paddingBottom="3dp"
-                            android:text="🤖 AI Legal Assistant"
+                            android:text="⚡ OpenNyAI Free Legal Engine"
                             android:textColor="?attr/colorPrimary"
                             android:textSize="11sp"
                             android:textStyle="bold" />
@@ -148,9 +166,10 @@
                             android:layout_weight="1" />
 
                         <TextView
+                            android:id="@+id/tvOpenNyAiTag"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Instant Citizen Verdict"
+                            android:text="Token-Free AI Analysis"
                             android:textColor="?attr/colorTertiary"
                             android:textSize="11sp"
                             android:textStyle="bold" />
@@ -179,6 +198,17 @@
                         tools:text="• Law &amp; Section: BNSS 2023 Sec 173 [former Sec 154 CrPC]" />
 
                     <TextView
+                        android:id="@+id/tvAiPrecedent"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:lineSpacingExtra="2sp"
+                        android:textColor="?attr/colorSecondary"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        tools:text="• Judicial Ratio: D.K. Basu v. State of WB &amp; Arnesh Kumar Precedents" />
+
+                    <TextView
                         android:id="@+id/tvAiAdvice"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -188,9 +218,71 @@
                         android:textSize="13sp"
                         tools:text="1. Insist on obtaining FIR number\n2. Escalate to SP" />
 
+                    <TextView
+                        android:id="@+id/tvAiPenalty"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:lineSpacingExtra="2sp"
+                        android:textColor="?attr/colorError"
+                        android:textSize="11.5sp"
+                        android:textStyle="bold"
+                        tools:text="Helpline: 112 | Penalty: 3 years imprisonment" />
+
                 </LinearLayout>
 
             </com.google.android.material.card.MaterialCardView>
+
+            <!-- Section 2: Supreme Court of India Free API Rules & Orders -->
+            <LinearLayout
+                android:id="@+id/layoutSupremeCourtSection"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:orientation="vertical"
+                android:visibility="gone"
+                tools:visibility="visible">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="6dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/tvSciSectionTitle"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="🏛️ Supreme Court Rules &amp; Precedents"
+                        android:textColor="?attr/colorOnSurface"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvSciStatusBadge"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_badge_rounded"
+                        android:paddingStart="8dp"
+                        android:paddingTop="2dp"
+                        android:paddingEnd="8dp"
+                        android:paddingBottom="2dp"
+                        android:text="SCI Free API"
+                        android:textColor="?attr/colorPrimary"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvSupremeCourtResults"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:nestedScrollingEnabled="false"
+                    tools:listitem="@layout/item_supreme_court_card" />
+
+            </LinearLayout>
 
             <!-- Card 2: Offline Local Database Matches Header & List -->
             <LinearLayout
