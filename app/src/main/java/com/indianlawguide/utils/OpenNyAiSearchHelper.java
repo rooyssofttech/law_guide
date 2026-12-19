@@ -74,47 +74,14 @@ public class OpenNyAiSearchHelper {
 
         new Thread(() -> {
             try {
-                // If online, query open repositories for supplementary live context
-                String liveContext = "";
-                if (SupremeCourtApiService.isNetworkAvailable(context)) {
-                    liveContext = fetchOpenLegalSnippet(query);
-                }
-
-                // Parse and structure using OpenNyAI semantic rules
-                OpenNyAiResult result = generateOpenNyAiStructure(query, liveContext, isHindi);
+                // 100% On-Device Legal NLP Analysis (zero third-party API calls / no data disclosure)
+                OpenNyAiResult result = generateOpenNyAiStructure(query, "", isHindi);
                 callback.onResult(result);
             } catch (Exception e) {
-                Log.e(TAG, "Error in OpenNyAI search, falling back to local semantic engine", e);
-                OpenNyAiResult fallback = generateOpenNyAiStructure(query, "", isHindi);
-                callback.onResult(fallback);
+                Log.e(TAG, "Error in OpenNyAI local semantic engine", e);
+                callback.onError("Local analysis unavailable");
             }
         }).start();
-    }
-
-    private static String fetchOpenLegalSnippet(String query) {
-        try {
-            String encoded = URLEncoder.encode("Indian law statute " + query, "UTF-8");
-            String endpoint = "https://api.duckduckgo.com/?q=" + encoded + "&format=json&no_redirect=1&no_html=1";
-            URL url = new URL(endpoint);
-            HttpURLConnection conn = (HttpURLConnection) url.openConnection();
-            conn.setRequestMethod("GET");
-            conn.setConnectTimeout(4000);
-            conn.setReadTimeout(4000);
-            conn.setRequestProperty("User-Agent", "Mozilla/5.0 OpenNyAI-Client/2.0");
-
-            if (conn.getResponseCode() == HttpURLConnection.HTTP_OK) {
-                BufferedReader reader = new BufferedReader(new InputStreamReader(conn.getInputStream(), StandardCharsets.UTF_8));
-                StringBuilder sb = new StringBuilder();
-                String line;
-                while ((line = reader.readLine()) != null) {
-                    sb.append(line);
-                }
-                reader.close();
-                JSONObject json = new JSONObject(sb.toString());
-                return json.optString("AbstractText", "");
-            }
-        } catch (Exception ignored) {}
-        return "";
     }
 
     /**

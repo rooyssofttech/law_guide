@@ -62,81 +62,19 @@ public class OnlineLegalSearchHelper {
     }
 
     public static void searchOnline(Context context, String query, SearchCallback callback) {
-        if (!isNetworkAvailable(context)) {
-            callback.onOfflineMode();
-            return;
-        }
-
+        // 100% On-Device Legal AI Search (zero third-party APIs / no external data disclosure)
         new Thread(() -> {
-            try {
-                String encodedQuery = URLEncoder.encode("Indian Law " + query, "UTF-8");
-                String endpoint = "https://api.duckduckgo.com/?q=" + encodedQuery + "&format=json&no_redirect=1&no_html=1";
-
-                URL url = new URL(endpoint);
-                HttpURLConnection conn = (HttpURLConnection) url.openConnection();
-                conn.setRequestMethod("GET");
-                conn.setConnectTimeout(6000);
-                conn.setReadTimeout(6000);
-                conn.setRequestProperty("User-Agent", "IndianLawGuide-App/1.0");
-
-                int responseCode = conn.getResponseCode();
-                if (responseCode == HttpURLConnection.HTTP_OK) {
-                    BufferedReader reader = new BufferedReader(new InputStreamReader(conn.getInputStream(), StandardCharsets.UTF_8));
-                    StringBuilder sb = new StringBuilder();
-                    String line;
-                    while ((line = reader.readLine()) != null) {
-                        sb.append(line);
-                    }
-                    reader.close();
-
-                    JSONObject json = new JSONObject(sb.toString());
-                    List<OnlineLegalItem> results = new ArrayList<>();
-
-                    String heading = json.optString("Heading", "");
-                    String abstractText = json.optString("AbstractText", "");
-                    String abstractUrl = json.optString("AbstractURL", "");
-
-                    if (!abstractText.isEmpty()) {
-                        results.add(new OnlineLegalItem(
-                            heading.isEmpty() ? "Official Legal Statutory Overview: " + query : heading,
-                            abstractText,
-                            abstractUrl.isEmpty() ? "https://india.gov.in" : abstractUrl
-                        ));
-                    }
-
-                    JSONArray relatedTopics = json.optJSONArray("RelatedTopics");
-                    if (relatedTopics != null) {
-                        for (int i = 0; i < relatedTopics.length() && results.size() < 4; i++) {
-                            JSONObject topic = relatedTopics.optJSONObject(i);
-                            if (topic != null) {
-                                String text = topic.optString("Text", "");
-                                String firstUrl = topic.optString("FirstURL", "");
-                                if (!text.isEmpty()) {
-                                    results.add(new OnlineLegalItem(
-                                        "Indian Legal Reference • Web Topic",
-                                        text,
-                                        firstUrl.isEmpty() ? "https://www.indiacode.nic.in" : firstUrl
-                                    ));
-                                }
-                            }
-                        }
-                    }
-
-                    if (results.isEmpty()) {
-                        results.add(new OnlineLegalItem(
-                            "India Code & Ministry Legal Repository",
-                            "Online statutory search for: \"" + query + "\". Official legal documents can be verified under Legislative Department of India and IndiaCode gazettes.",
-                            "https://www.indiacode.nic.in"
-                        ));
-                    }
-
-                    callback.onOnlineResults(results);
-                } else {
-                    callback.onError("Server returned status " + responseCode);
-                }
-            } catch (Exception e) {
-                Log.e(TAG, "Error fetching online results", e);
-                callback.onError(e.getLocalizedMessage());
+            AiLegalEngine.AiResponse ai = AiLegalEngine.generateLegalAdvice(query);
+            if (ai != null) {
+                List<OnlineLegalItem> results = new ArrayList<>();
+                results.add(new OnlineLegalItem(
+                        ai.getLegalSection(),
+                        ai.getVerdict() + "\n" + ai.getActionableAdvice(),
+                        "on-device://law-guide"
+                ));
+                callback.onOnlineResults(results);
+            } else {
+                callback.onOfflineMode();
             }
         }).start();
     }
