@@ -14,11 +14,14 @@ import androidx.navigation.fragment.NavHostFragment;
 import com.indianlawguide.R;
 import com.indianlawguide.constants.AppConstants;
 import com.indianlawguide.databinding.ActivityMainBinding;
+import com.indianlawguide.utils.AiLegalEngine;
+import com.indianlawguide.utils.VoiceCommandHelper;
 
 public class MainActivity extends AppCompatActivity {
 
     private ActivityMainBinding binding;
     private NavController navController;
+    private VoiceCommandHelper voiceHelper;
 
     @Override
     protected void attachBaseContext(android.content.Context newBase) {
@@ -63,6 +66,36 @@ public class MainActivity extends AppCompatActivity {
         }
 
         handleIncomingNotificationIntent();
+        voiceHelper = new VoiceCommandHelper(this, this::handleVoiceCommand);
+        voiceHelper.attachMicFab();
+    }
+
+    private void handleVoiceCommand(String cmd) {
+        AiLegalEngine.recordQueryUsage(this, cmd);
+        if (navController == null) return;
+        if (cmd.contains("emergency") || cmd.contains("helpline") || cmd.contains("police")) {
+            navController.navigate(R.id.nav_emergency);
+        } else if (cmd.contains("bookmark") || cmd.contains("favorite") || cmd.contains("saved")) {
+            navController.navigate(R.id.nav_favorites);
+        } else if (cmd.contains("home")) {
+            navController.popBackStack(R.id.nav_home, false);
+        } else {
+            navController.navigate(R.id.nav_search);
+            AiLegalEngine.AiResponse ai = AiLegalEngine.generateLegalAdvice(cmd);
+            if (ai != null) {
+                new androidx.appcompat.app.AlertDialog.Builder(this)
+                        .setTitle(ai.getLegalSection())
+                        .setMessage(ai.getVerdict() + "\n\n" + ai.getActionableAdvice())
+                        .setPositiveButton("OK", null)
+                        .show();
+            }
+        }
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        if (voiceHelper != null) voiceHelper.destroy();
     }
 
     private void setupBottomNavigation() {

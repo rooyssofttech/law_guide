@@ -1,5 +1,10 @@
 package com.indianlawguide.utils;
 
+import android.content.Context;
+import android.content.SharedPreferences;
+
+import org.json.JSONObject;
+
 import java.util.Locale;
 
 public class AiLegalEngine {
@@ -32,6 +37,24 @@ public class AiLegalEngine {
         public String getActionableAdvice() {
             return actionableAdvice;
         }
+    }
+
+    private static final String PREFS_NAME = "law_guide_local_ai";
+    private static final String KEY_TOPIC_COUNTS = "topic_counts";
+
+    public static void recordQueryUsage(Context context, String query) {
+        if (context == null || query == null || query.trim().isEmpty()) return;
+        final Context appCtx = context.getApplicationContext();
+        final String key = query.trim().toLowerCase(Locale.ROOT);
+        new Thread(() -> {
+            try {
+                SharedPreferences prefs = appCtx.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
+                JSONObject obj = new JSONObject(prefs.getString(KEY_TOPIC_COUNTS, "{}"));
+                obj.put(key, obj.optInt(key, 0) + 1);
+                prefs.edit().putString(KEY_TOPIC_COUNTS, obj.toString()).apply();
+            } catch (Exception ignored) {
+            }
+        }).start();
     }
 
     public static AiResponse generateLegalAdvice(String rawQuery) {
