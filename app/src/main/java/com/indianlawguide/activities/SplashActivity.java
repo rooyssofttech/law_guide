@@ -22,24 +22,16 @@ public class SplashActivity extends AppCompatActivity {
         binding = ActivitySplashBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
-        // Gentle fast fade-in animation
-        Animation fadeIn = new AlphaAnimation(0.0f, 1.0f);
-        fadeIn.setDuration(300);
-        binding.imgLogo.startAnimation(fadeIn);
-
-        new Handler(Looper.getMainLooper()).postDelayed(() -> {
-            if (!isFinishing()) {
-                DataStoreManager prefs = DataStoreManager.getInstance(this);
-                Intent intent;
-                if (prefs.isDisclaimerAccepted()) {
-                    intent = new Intent(SplashActivity.this, MainActivity.class);
-                } else {
-                    intent = new Intent(SplashActivity.this, DisclaimerActivity.class);
-                }
-                startActivity(intent);
-                finish();
-                overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
-            }
-        }, 400);
+        // Launch target activity immediately without artificial splash delay
+        DataStoreManager prefs = DataStoreManager.getInstance(this);
+        Intent intent;
+        if (prefs.isDisclaimerAccepted()) {
+            intent = new Intent(SplashActivity.this, MainActivity.class);
+        } else {
+            intent = new Intent(SplashActivity.this, DisclaimerActivity.class);
+        }
+        startActivity(intent);
+        finish();
+        overridePendingTransition(0, 0);
     }
 }
